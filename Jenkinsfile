@@ -24,20 +24,16 @@ pipeline {
             }
         }
 
-        
-stage('SonarQube Analysis') {
-    steps {
-        withSonarQubeEnv('SonarQube') {
-            sh '''
-                mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
-                -Dsonar.projectKey=habitapp \
-                -Dsonar.projectName=HabitApp \
-                -Dsonar.token=$SONAR_AUTH_TOKEN
-            '''
-        }
-    }
-}
-
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube') {
+                    sh '''
+                        mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:3.11.0.3922:sonar \
+                        -Dsonar.projectKey=habitapp \
+                        -Dsonar.projectName=HabitApp
+                    '''
+                }
+            }
         }
     }
 }
