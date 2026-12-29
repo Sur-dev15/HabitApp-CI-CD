@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'guvisurangma/habitapp'
+        DOCKER_IMAGE = 'surindxo/habitapp'
     }
 
     stages {
